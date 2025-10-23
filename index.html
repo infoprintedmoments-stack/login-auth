@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login with Google</title>
+  <script src="https://www.gstatic.com/firebasejs/9.6.4/firebase-app.js"></script>
+static.com/firebasejs/9.6.4/firebase-auth.js</script>
+</head>
+<body>
+  <h2>Login with Google</h2>
+  <button onclick="signIn()">Sign In</button>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyBpobllYws3F4XNzp7suuhF9iLpS4N0lv0",
+      authDomain: "login-auth-329f3.firebaseapp.com",
+      projectId: "login-auth-329f3",
+      appId: "1:15033701919:web:b9938c5fab09e7b053e72a"
+    };
+
+    const app = firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+
+    function signIn() {
+      const provider = new firebase.auth.GoogleAuthProvider();
+      auth.signInWithPopup(provider)
+        .then(result => {
+          alert("Welcome " + result.user.displayName);
+        })
+        .catch(error => {
+          console.error(error);
+        });
+    }
+  </script>
+</body>
+</html>
